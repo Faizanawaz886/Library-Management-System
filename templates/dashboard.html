@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Library Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">▤</span>
+                <div>
+                    <h2>Library Hub</h2>
+                    <small>Management System</small>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">MAIN MENU</p>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('books') }}" class="nav-link">
+                    <span>▤</span> Manage Books
+                </a>
+
+                <a href="{{ url_for('members') }}" class="nav-link">
+                    <span>♙</span> Manage Members
+                </a>
+
+                <a href="{{ url_for('categories') }}" class="nav-link">
+                    <span>▧</span> Categories
+                </a>
+
+                <p class="sidebar-heading">CIRCULATION</p>
+
+                <a href="{{ url_for('issue_book') }}" class="nav-link">
+                    <span>↗</span> Issue Book
+                </a>
+
+                <a href="{{ url_for('issued_books') }}" class="nav-link">
+                    <span>▣</span> Issued Books
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                    <span>⚙</span> Admin Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your library administration panel.</p>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>{{ session.get('admin_name', 'Admin') }}</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Here is what's happening in your library.</p>
+                    </div>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="dashboard">
+
+                    <div class="card">
+                        <div class="stat-icon blue">▤</div>
+                        <p>Total Book Titles</p>
+                        <h3>{{ total_books }}</h3>
+                        <small>Books in library</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-icon purple">♙</div>
+                        <p>Total Members</p>
+                        <h3>{{ total_members }}</h3>
+                        <small>Registered members</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-icon orange">↗</div>
+                        <p>Currently Issued</p>
+                        <h3>{{ issued_books }}</h3>
+                        <small>Books with members</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-icon green">▣</div>
+                        <p>Available Copies</p>
+                        <h3>{{ available_books }}</h3>
+                        <small>Ready to issue</small>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat-icon red">!</div>
+                        <p>Overdue Books</p>
+                        <h3>{{ overdue_books }}</h3>
+                        <small>Past due date</small>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <section class="quick-actions">
+
+                    <div class="section-title">
+                        <h2>Quick Actions</h2>
+                        <p>Manage your library efficiently.</p>
+                    </div>
+
+                    <div class="action-grid">
+
+                        <a href="{{ url_for('add_book') }}"
+                           class="action-card">
+                            <span>＋</span>
+                            <div>
+                                <strong>Add New Book</strong>
+                                <small>Add a book to your collection</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('add_member') }}"
+                           class="action-card">
+                            <span>♙</span>
+                            <div>
+                                <strong>Register Member</strong>
+                                <small>Add a new library member</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('issue_book') }}"
+                           class="action-card">
+                            <span>↗</span>
+                            <div>
+                                <strong>Issue a Book</strong>
+                                <small>Issue books to members</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('issued_books') }}"
+                           class="action-card">
+                            <span>▣</span>
+                            <div>
+                                <strong>View Issued Books</strong>
+                                <small>Track issued and returned books</small>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    Library Management System · Admin Panel
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

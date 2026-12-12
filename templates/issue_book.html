@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book | Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>Library MS</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('books') }}" class="nav-link">
+                <span>📚</span> Manage Books
+            </a>
+
+            <a href="{{ url_for('members') }}" class="nav-link">
+                <span>👥</span> Manage Members
+            </a>
+
+            <a href="{{ url_for('categories') }}" class="nav-link">
+                <span>🏷️</span> Categories
+            </a>
+
+            <p class="sidebar-heading">CIRCULATION</p>
+
+            <a href="{{ url_for('issue_book') }}" class="nav-link active">
+                <span>📤</span> Issue Book
+            </a>
+
+            <a href="{{ url_for('issued_books') }}" class="nav-link">
+                <span>📋</span> Issued Books
+            </a>
+
+            <p class="sidebar-heading">ACCOUNT</p>
+
+            <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                <span>👤</span> Admin Profile
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Issue a Book</h1>
+                <p>Assign books to registered library members.</p>
+            </div>
+
+            <div class="admin-info">
+                <div>
+                    <strong>{{ session.get('admin_name', 'Admin') }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="admin-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <h2>New Book Issue</h2>
+                <p>Complete the details below to issue a book.</p>
+            </div>
+
+            <!-- ISSUE BOOK FORM -->
+            <div class="issue-form-card">
+
+                <div class="table-heading">
+                    <h3>📤 Issue Book Details</h3>
+                    <p>Select a book, member and due date.</p>
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('issue_book') }}"
+                      class="issue-book-form">
+
+                    <div class="form-group">
+                        <label for="book_id">Select Book</label>
+
+                        <select name="book_id" id="book_id" required>
+                            <option value="">-- Select a Book --</option>
+
+                            {% for book in books %}
+                            <option value="{{ book.BookID }}">
+                                {{ book.Title }} (Total Copies: {{ book.TotalCopies }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member_id">Select Member</label>
+
+                        <select name="member_id" id="member_id" required>
+                            <option value="">-- Select a Member --</option>
+
+                            {% for member in members %}
+                            <option value="{{ member.MemberID }}">
+                                {{ member.FullName }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="due_date">Due Date</label>
+
+                        <input type="date"
+                               name="due_date"
+                               id="due_date"
+                               required>
+                    </div>
+
+                    <div class="issue-form-actions">
+                        <button type="submit" class="primary-button">
+                            Issue Book
+                        </button>
+
+                        <a href="{{ url_for('issued_books') }}"
+                           class="secondary-button">
+                            View Issued Books
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="dashboard-footer">
+                Library Management System
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

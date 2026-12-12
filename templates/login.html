@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - LibraryMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-wrapper">
+
+        <div class="login-brand">
+            <div class="login-brand-icon">L</div>
+            <h1>LibraryMS</h1>
+            <p>Library Management System</p>
+        </div>
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <h2>Welcome Back!</h2>
+                <p>Please log in to access your account.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="error-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="form-group">
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                Authorized Administrator Access Only
+            </div>
+
+        </div>
+
+        <p class="login-copyright">
+            © Library Management System
+        </p>
+
+    </div>
+
+</body>
+</html>

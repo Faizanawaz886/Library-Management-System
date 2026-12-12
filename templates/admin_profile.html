@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <h2>LibraryMS</h2>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">MAIN MENU</p>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('books') }}" class="nav-link">
+                    Manage Books
+                </a>
+
+                <a href="{{ url_for('members') }}" class="nav-link">
+                    Manage Members
+                </a>
+
+                <a href="{{ url_for('categories') }}" class="nav-link">
+                    Manage Categories
+                </a>
+
+                <a href="{{ url_for('issue_book') }}" class="nav-link">
+                    Issue Book
+                </a>
+
+                <a href="{{ url_for('issued_books') }}" class="nav-link">
+                    Issued Books
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('admin_profile') }}"
+                   class="nav-link active">
+                    Admin Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Admin Profile</h2>
+                    <p>View your administrator account details.</p>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <span>{{ admin.FullName }}</span>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="page-heading">
+                    <h1>My Profile</h1>
+                    <p>Manage and view your account information.</p>
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="profile-header">
+                        <div class="profile-avatar">A</div>
+
+                        <div>
+                            <h2>{{ admin.FullName }}</h2>
+                            <p>Administrator Account</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+
+                        <div class="profile-detail">
+                            <span>Full Name</span>
+                            <strong>{{ admin.FullName }}</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span>Username</span>
+                            <strong>{{ admin.Username }}</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span>Account Created</span>
+                            <strong>{{ admin.CreatedAt }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-actions">
+                        <a href="{{ url_for('dashboard') }}"
+                           class="secondary-button">
+                            Back to Dashboard
+                        </a>
+
+                        <a href="{{ url_for('change_password') }}"
+                           class="primary-button">
+                            Change Password
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Library Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

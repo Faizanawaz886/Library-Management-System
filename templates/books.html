@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books | Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>Library MS</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('books') }}" class="nav-link active">
+                <span>📚</span> Manage Books
+            </a>
+
+            <a href="{{ url_for('members') }}" class="nav-link">
+                <span>👥</span> Manage Members
+            </a>
+
+            <a href="{{ url_for('categories') }}" class="nav-link">
+                <span>🏷️</span> Categories
+            </a>
+
+            <p class="sidebar-heading">CIRCULATION</p>
+
+            <a href="{{ url_for('issue_book') }}" class="nav-link">
+                <span>📤</span> Issue Book
+            </a>
+
+            <a href="{{ url_for('issued_books') }}" class="nav-link">
+                <span>📋</span> Issued Books
+            </a>
+
+            <p class="sidebar-heading">ACCOUNT</p>
+
+            <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                <span>👤</span> Admin Profile
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Manage Books</h1>
+                <p>Manage and organize your library collection.</p>
+            </div>
+
+            <div class="admin-info">
+                <div>
+                    <strong>{{ session.get('admin_name', 'Admin') }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="admin-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <h2>All Books</h2>
+                <p>View, search, update and manage your books.</p>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="books-toolbar">
+
+                <form action="{{ url_for('books') }}"
+                      method="GET"
+                      class="books-filter-form">
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search title, author, ISBN..."
+                        value="{{ search or '' }}"
+                    >
+
+                    <select name="category">
+                        <option value="">All Categories</option>
+
+                        {% for item in categories %}
+                            <option value="{{ item.CategoryName }}"
+                                {% if selected_category == item.CategoryName %}selected{% endif %}>
+                                {{ item.CategoryName }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit" class="primary-button">
+                        Search
+                    </button>
+
+                    <a href="{{ url_for('books') }}" class="secondary-button">
+                        Clear
+                    </a>
+
+                </form>
+
+                <a href="{{ url_for('add_book') }}" class="add-button">
+                    + Add New Book
+                </a>
+
+            </div>
+
+            <!-- BOOK TABLE -->
+            <div class="table-container">
+
+                <div class="table-heading">
+                    <h3>Book Collection</h3>
+                    <p>Library book records</p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>ISBN</th>
+                                <th>Category</th>
+                                <th>Total Copies</th>
+                                <th>Published Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for book in books %}
+                            <tr>
+                                <td>#{{ book[0] }}</td>
+                                <td><strong>{{ book[1] }}</strong></td>
+                                <td>{{ book[2] }}</td>
+                                <td>{{ book[3] }}</td>
+                                <td>
+                                    <span class="category-badge">
+                                        {{ book[4] }}
+                                    </span>
+                                </td>
+                                <td>{{ book[5] }}</td>
+                                <td>{{ book[6] }}</td>
+
+                                <td>
+                                    <div class="table-actions">
+
+                                        <a href="{{ url_for('edit_book', book_id=book[0]) }}"
+                                           class="edit-button">
+                                            Edit
+                                        </a>
+
+                                        <form action="{{ url_for('delete_book', book_id=book[0]) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Are you sure you want to delete this book?')">
+
+                                            <button type="submit" class="delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                            {% else %}
+                            <tr>
+                                <td colspan="8" class="empty-message">
+                                    No books found. Try another search or add a new book.
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-footer">
+                Library Management System
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

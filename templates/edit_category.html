@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Category</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <h2>LibraryMS</h2>
+            </div>
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-heading">MAIN MENU</p>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('books') }}" class="nav-link">
+                    Manage Books
+                </a>
+
+                <a href="{{ url_for('members') }}" class="nav-link">
+                    Manage Members
+                </a>
+
+                <a href="{{ url_for('categories') }}" class="nav-link active">
+                    Manage Categories
+                </a>
+
+                <p class="sidebar-heading">CIRCULATION</p>
+
+                <a href="{{ url_for('issue_book') }}" class="nav-link">
+                    Issue Book
+                </a>
+
+                <a href="{{ url_for('issued_books') }}" class="nav-link">
+                    Issued Books
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                    Admin Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Edit Category</h2>
+                    <p>Update an existing book category.</p>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="page-heading">
+                    <h1>Update Category</h1>
+                    <p>Change the category name below.</p>
+                </div>
+
+                <div class="add-form-card">
+
+                    <div class="table-heading">
+                        <h3>Category Information</h3>
+                    </div>
+
+                    <form method="POST" class="add-record-form">
+
+                        <div class="form-group">
+                            <label>Category Name</label>
+
+                            <input
+                                type="text"
+                                name="category_name"
+                                value="{{ category.CategoryName }}"
+                                placeholder="Enter category name"
+                                required
+                            >
+                        </div>
+
+                        <div class="add-form-actions">
+
+                            <a href="{{ url_for('categories') }}"
+                               class="secondary-button">
+                                Back to Categories
+                            </a>
+
+                            <button type="submit" class="primary-button">
+                                Update Category
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Library Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

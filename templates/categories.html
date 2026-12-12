@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>Library MS</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('books') }}" class="nav-link">
+                <span>📚</span> Manage Books
+            </a>
+
+            <a href="{{ url_for('members') }}" class="nav-link">
+                <span>👥</span> Manage Members
+            </a>
+
+            <a href="{{ url_for('categories') }}" class="nav-link active">
+                <span>🏷️</span> Categories
+            </a>
+
+            <p class="sidebar-heading">CIRCULATION</p>
+
+            <a href="{{ url_for('issue_book') }}" class="nav-link">
+                <span>📤</span> Issue Book
+            </a>
+
+            <a href="{{ url_for('issued_books') }}" class="nav-link">
+                <span>📋</span> Issued Books
+            </a>
+
+            <p class="sidebar-heading">ACCOUNT</p>
+
+            <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                <span>👤</span> Admin Profile
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Manage Categories</h1>
+                <p>Organize books into different categories.</p>
+            </div>
+
+            <div class="admin-info">
+                <div>
+                    <strong>{{ session.get('admin_name', 'Admin') }}</strong>
+                    <small>Administrator</small>
+                </div>
+                <div class="admin-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <h2>Book Categories</h2>
+                <p>Add, view, edit and manage your book categories.</p>
+            </div>
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="category-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- ADD CATEGORY -->
+            <div class="category-form-card">
+
+                <div class="table-heading">
+                    <h3>+ Add New Category</h3>
+                    <p>Create a new category for your library books.</p>
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('add_category') }}"
+                      class="category-add-form">
+
+                    <div class="category-input-group">
+                        <label for="category_name">Category Name</label>
+
+                        <input type="text"
+                               id="category_name"
+                               name="category_name"
+                               placeholder="Enter category name"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Add Category
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- CATEGORY TABLE -->
+            <div class="table-container">
+
+                <div class="table-heading">
+                    <h3>All Categories</h3>
+                    <p>Manage your existing book categories.</p>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Category ID</th>
+                                <th>Category Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for category in categories %}
+                            <tr>
+
+                                <td>#{{ category.CategoryID }}</td>
+
+                                <td>
+                                    <strong>{{ category.CategoryName }}</strong>
+                                </td>
+
+                                <td>
+                                    <div class="table-actions">
+
+                                        <a href="{{ url_for('edit_category', category_id=category.CategoryID) }}"
+                                           class="edit-button">
+                                            Edit
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{{ url_for('delete_category', category_id=category.CategoryID) }}"
+                                              onsubmit="return confirm('Delete this category?');">
+
+                                            <button type="submit"
+                                                    class="delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="empty-message">
+                                    No categories found. Add your first category above.
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-footer">
+                Library Management System
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Member</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <h2>LibraryMS</h2>
+            </div>
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-heading">MAIN MENU</p>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('books') }}" class="nav-link">
+                    Manage Books
+                </a>
+
+                <a href="{{ url_for('members') }}" class="nav-link active">
+                    Manage Members
+                </a>
+
+                <a href="{{ url_for('categories') }}" class="nav-link">
+                    Manage Categories
+                </a>
+
+                <p class="sidebar-heading">CIRCULATION</p>
+
+                <a href="{{ url_for('issue_book') }}" class="nav-link">
+                    Issue Book
+                </a>
+
+                <a href="{{ url_for('issued_books') }}" class="nav-link">
+                    Issued Books
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                    Admin Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Edit Member</h2>
+                    <p>Update registered member information.</p>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="page-heading">
+                    <h1>Update Member Details</h1>
+                    <p>Modify the member information below.</p>
+                </div>
+
+                <div class="add-form-card">
+
+                    <div class="table-heading">
+                        <h3>Member Information</h3>
+                    </div>
+
+                    <form method="POST" class="add-record-form">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                name="name"
+                                value="{{ member.FullName }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                name="email"
+                                value="{{ member.Email or '' }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input
+                                type="text"
+                                name="phone"
+                                value="{{ member.Phone or '' }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input
+                                type="text"
+                                name="department"
+                                value="{{ member.Department or '' }}"
+                            >
+                        </div>
+
+                        <div class="add-form-actions">
+
+                            <a href="{{ url_for('members') }}"
+                               class="secondary-button">
+                                Back to Members
+                            </a>
+
+                            <button type="submit" class="primary-button">
+                                Update Member
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Library Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
