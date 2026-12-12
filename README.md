@@ -115,5 +115,25 @@ http://127.0.0.1:5000
 
 The purpose of this project is to simplify library operations by providing a centralized system for managing books, members, and borrowing activities. It reduces manual record keeping and makes library management more organized and efficient.
 
+## Screenshots
+
+### Admin Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Books Management
+![Books Management](screenshots/books.png)
+
+### Members Management
+![Members Management](screenshots/members.png)
+
+### Categories Management
+![Categories Management](screenshots/categories.png)
+
+### Issue Book
+![Issue Book](screenshots/issue-book.png)
+
+### Issued Books
+![Issued Books](screenshots/issued-books.png)
+
 
 
